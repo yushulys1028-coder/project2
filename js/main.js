@@ -76,3 +76,68 @@ if (catList) {
     catList.innerHTML = cats.map(cardHTML).join("");
     catList.addEventListener("click", toggleSave);
 }
+
+const breedTitle = document.querySelector("#breedTitle");
+
+// Display the cat selected through the detail page URL.
+function showBreed() {
+    const params = new URLSearchParams(window.location.search);
+    const catId = Number(params.get("id"));
+
+    const cat = cats.find(function (item) {
+        return item.id === catId;
+    }) || cats[0];
+
+    document.title = cat.title + " | Purrfect Picks";
+
+    breedTitle.textContent = cat.title;
+    document.querySelector("#breedDescription").textContent =
+        cat.description;
+
+    const breedImage = document.querySelector("#breedImage");
+    breedImage.src = cat.image;
+    breedImage.alt =
+        "AI-generated portrait of a seated " + cat.title + " cat";
+
+    document.querySelector("#breedOverview").textContent =
+        "The " + cat.title + " is a " + cat.category.toLowerCase() +
+        " breed with a " + cat.size.toLowerCase() +
+        " build. Its temperament is often described as " +
+        cat.temperament.toLowerCase() + ".";
+
+    document.querySelector("#profileName").textContent = cat.title;
+    document.querySelector("#profileCoat").textContent = cat.category;
+    document.querySelector("#profileSize").textContent = cat.size;
+    document.querySelector("#profileTemperament").textContent =
+        cat.temperament;
+
+    document.querySelector("#breedPoints").innerHTML = `
+        <li>Coat category: ${cat.category}</li>
+        <li>Typical size: ${cat.size}</li>
+        <li>General temperament: ${cat.temperament}</li>
+    `;
+}
+
+if (breedTitle) {
+    showBreed();
+}
+
+const readMoreBtn = document.querySelector("#readMoreBtn");
+const extraInfo = document.querySelector("#extraInfo");
+
+// Show or hide the additional overview text.
+function toggleReadMore() {
+    extraInfo.hidden = !extraInfo.hidden;
+
+    if (extraInfo.hidden) {
+        readMoreBtn.textContent = "Read more";
+        readMoreBtn.setAttribute("aria-expanded", "false");
+    } else {
+        readMoreBtn.textContent = "Show less";
+        readMoreBtn.setAttribute("aria-expanded", "true");
+    }
+}
+
+if (readMoreBtn) {
+    readMoreBtn.addEventListener("click", toggleReadMore);
+}
