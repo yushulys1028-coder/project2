@@ -141,3 +141,35 @@ function toggleReadMore() {
 if (readMoreBtn) {
     readMoreBtn.addEventListener("click", toggleReadMore);
 }
+
+const contactForm = document.querySelector("#contactForm");
+const messageInput = document.querySelector("#message");
+const charCount = document.querySelector("#charCount");
+const formStatus = document.querySelector("#formStatus");
+
+// Update the number of characters in the message.
+function updateCharacterCount() {
+    charCount.textContent =
+        messageInput.value.length + " / 500 characters";
+}
+
+// Show feedback without sending or storing the form.
+function handleContactSubmit(event) {
+    event.preventDefault();
+
+    formStatus.textContent =
+        "Your form is complete. This is a demo, so no message was sent.";
+}
+
+// Clear previous feedback when the form is edited.
+function clearFormStatus() {
+    formStatus.textContent = "";
+}
+
+if (contactForm) {
+    messageInput.addEventListener("input", updateCharacterCount);
+    contactForm.addEventListener("submit", handleContactSubmit);
+    contactForm.addEventListener("input", clearFormStatus);
+
+    updateCharacterCount();
+}
