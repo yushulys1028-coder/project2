@@ -1,7 +1,352 @@
-/* Provided. You may add to it. */
-.is-saved {
-  outline: 3px solid var(--bs-primary-border);
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Lora:wght@400;500&display=swap');
+
+:root {
+    --ivory: #faf6f0;
+    --walnut: #76543e;
+    --espresso: #3e3028;
+    --sand: #eadccd;
+    --cream: #fffcf8;
+    --taupe: #7b6a5c;
+
+    --spacing: 24px;
+    --radius: 18px;
+
+    --page-bg: var(--ivory);
+    --surface: var(--cream);
+    --text: var(--espresso);
+    --muted: var(--taupe);
+    --soft-bg: var(--sand);
 }
-.filter-btn.is-active {
-  outline: 3px solid var(--bs-primary-border);
+
+:root,
+[data-bs-theme="light"],
+[data-bs-theme="dark"] {
+    --bs-primary-base: var(--walnut);
+    --bs-primary-bg: var(--walnut);
+    --bs-primary-fg: var(--walnut);
+    --bs-primary-fg-emphasis: var(--espresso);
+    --bs-primary-bg-subtle: var(--sand);
+    --bs-primary-bg-muted: var(--sand);
+    --bs-primary-border: var(--walnut);
+    --bs-primary-focus-ring: var(--walnut);
+    --bs-primary-contrast: var(--cream);
+
+    --bs-bg-body: var(--page-bg);
+    --bs-bg-1: var(--surface);
+    --bs-bg-2: var(--soft-bg);
+    --bs-fg-body: var(--text);
+    --bs-fg-1: var(--text);
+    --bs-fg-2: var(--muted);
+    --bs-border-color: var(--soft-bg);
+    --bs-body-font-family: "DM Sans", sans-serif;
+}
+
+[data-bs-theme="dark"] {
+    --page-bg: #241d19;
+    --surface: #342a23;
+    --text: #faf6f0;
+    --muted: #d4c1af;
+    --soft-bg: #49392d;
+
+    --bs-primary-fg: #e3c5aa;
+    --bs-primary-fg-emphasis: var(--cream);
+    --bs-primary-focus-ring: #e3c5aa;
+}
+
+body {
+    margin: 0;
+    background-color: var(--page-bg);
+    color: var(--text);
+    font-family: "DM Sans", sans-serif;
+    line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+.brand {
+    font-family: "Lora", Georgia, serif;
+    font-weight: 400;
+}
+
+h1 {
+    font-size: clamp(36px, 4vw, 56px);
+    line-height: 1.18;
+}
+
+h2 {
+    font-size: 32px;
+}
+
+a {
+    color: inherit;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+:focus-visible {
+    outline: 3px solid var(--bs-primary-focus-ring);
+    outline-offset: 4px;
+}
+
+.container {
+    width: 100%;
+    max-width: 1248px;
+    padding-inline: var(--spacing);
+}
+
+.site-header {
+    background-color: var(--surface);
+}
+
+.navbar {
+    padding-block: 18px;
+}
+
+.navbar-brand {
+    font-size: 26px;
+}
+
+.navbar .drawer-body {
+    justify-content: center;
+}
+
+.nav-link.active {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+
+.drawer {
+    background-color: var(--surface);
+    color: var(--text);
+}
+
+.nav-actions {
+    flex-shrink: 0;
+}
+
+.btn-solid,
+.btn-subtle {
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-weight: 500;
+}
+
+.soft-button,
+.saved-label {
+    background-color: var(--soft-bg);
+    color: var(--text);
+    border-radius: 8px;
+}
+
+.soft-button:hover {
+    background-color: var(--surface);
+    color: var(--text);
+}
+
+.nav-actions .btn-subtle,
+.navbar-toggler {
+    padding: 8px 12px;
+    font-size: 14px;
+}
+
+.saved-label {
+    margin: 0;
+    padding: 8px 12px;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.hero {
+    padding-block: 80px;
+}
+
+.hero-copy {
+    max-width: 440px;
+}
+
+.eyebrow {
+    color: var(--muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    margin-bottom: 18px;
+}
+
+.hero-description {
+    color: var(--muted);
+    margin-block: 24px;
+}
+
+.hero-note {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 24px;
+}
+
+.hero-image {
+    width: 440px;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 46% 46% 42% 42%;
+    margin-inline: auto;
+}
+
+.collection {
+    padding-top: 24px;
+    padding-bottom: 80px;
+}
+
+.section-intro {
+    color: var(--muted);
+    margin-bottom: 32px;
+}
+
+.cat-card {
+    height: 100%;
+    border: 0;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background-color: var(--surface);
+}
+
+.cat-card .card-img-top {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+
+.cat-card .card-body {
+    padding: 20px;
+    border: 0;
+}
+
+.cat-card h3 {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.category {
+    color: var(--muted);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.cat-description {
+    color: var(--muted);
+    font-size: 14px;
+    min-height: 63px;
+}
+
+.card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.card-actions .btn-solid,
+.card-actions .btn-subtle {
+    padding: 10px 14px;
+    font-size: 13px;
+}
+
+.is-saved {
+    outline: 2px solid var(--bs-primary-focus-ring);
+    outline-offset: 1px;
+}
+
+.site-footer {
+    background-color: var(--soft-bg);
+    padding-block: 32px;
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing);
+}
+
+.footer-links {
+    display: flex;
+    gap: var(--spacing);
+}
+
+.footer-links a,
+.site-footer .brand {
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+.site-footer .brand {
+    font-size: 28px;
+}
+
+.footer-tagline {
+    color: var(--muted);
+    margin-top: 20px;
+}
+
+.copyright {
+    font-size: 12px;
+    margin-bottom: 0;
+}
+
+@media (max-width: 767px) {
+    .navbar-brand {
+        font-size: 22px;
+    }
+
+    .nav-actions {
+        width: 100%;
+        margin-top: 18px;
+    }
+
+    .navbar .drawer-body {
+        display: block;
+    }
+
+    .hero {
+        padding-block: 40px 56px;
+    }
+
+    .hero-copy {
+        max-width: none;
+    }
+
+    .hero-image {
+        width: 100%;
+        border-radius: var(--radius);
+        margin-top: 12px;
+    }
+
+    .hero-note {
+        display: none;
+    }
+
+    h2 {
+        font-size: 28px;
+    }
+
+    .collection {
+        padding-bottom: 48px;
+    }
+
+    .cat-description {
+        min-height: 0;
+    }
+
+    .footer-top {
+        flex-direction: column;
+        align-items: flex-start;
+    }
 }
