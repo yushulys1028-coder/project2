@@ -495,3 +495,10 @@ textarea.form-control {
 .form-status {
     margin-top: 24px;
 }
+
+.btn-solid.theme-primary,
+.btn-solid.theme-primary:hover,
+.btn-solid.theme-primary:focus,
+.btn-solid.theme-primary:active {
+    color: var(--cream);
+}
