@@ -53,8 +53,7 @@ Lora and DM Sans are loaded through Google Fonts.
 
 ## AI Tools Statement
 
-I used ChatGPT to generate images of the cat breeds I selected and
-draft the breed descriptions displayed on the detail page. 
+I used ChatGPT to generate images of the cat breeds I selected and draft the breed descriptions displayed on the detail page. 
 I also used it for explanations and step-by-step guidance.
 
 ## Figma
